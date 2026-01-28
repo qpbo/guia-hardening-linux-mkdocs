@@ -1,0 +1,64 @@
+name: Deploy MkDocs to GitHub Pages
+
+# Ejecuta el workflow cuando se haga push a la rama main
+on:
+  push:
+    branches:
+      - main
+
+# Permisos necesarios para desplegar en GitHub Pages
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# Configuración de concurrent deployments
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      # 1. Checkout del código del repositorio
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Necesario para obtener todo el historial
+
+      # 2. Configurar Python
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      # 3. Cachear dependencias de pip para acelerar builds
+      - name: Cache pip dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      # 4. Instalar dependencias de Python (MkDocs y Material theme)
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 5. Configurar Git para el deploy
+      - name: Configure Git
+        run: |
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "actions@github.com"
+
+      # 6. Generar el sitio estático con MkDocs
+      - name: Build MkDocs site
+        run: mkdocs build --clean --strict
+
+      # 7. Desplegar a GitHub Pages usando el comando integrado de MkDocs
+      - name: Deploy to GitHub Pages
+        run: mkdocs gh-deploy --force --clean --verbose

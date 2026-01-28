@@ -1,0 +1,127 @@
+site_name: Guía de Hardening para Servidores Linux Ubuntu
+site_description: Documentación técnica sobre seguridad y endurecimiento de servidores Ubuntu
+site_author: ASIR - Servicios de Red e Internet
+site_url: https://qpbo.github.io/guia-hardening-linux-mkdocs/
+
+# Repositorio
+repo_name: guia-hardening-linux-mkdocs
+repo_url: https://github.com/qpbo/guia-hardening-linux-mkdocs
+edit_uri: edit/main/docs/
+
+# Tema Material for MkDocs (Configuración Profesional)
+theme:
+  name: material
+  language: es
+  
+  # Paleta de Colores - Selector Claro/Oscuro
+  palette:
+    # Modo Claro
+    - scheme: default
+      primary: indigo
+      accent: deep orange
+      toggle:
+        icon: material/brightness-7
+        name: Cambiar a modo oscuro
+    
+    # Modo Oscuro
+    - scheme: slate
+      primary: indigo
+      accent: deep orange
+      toggle:
+        icon: material/brightness-4
+        name: Cambiar a modo claro
+  
+  # Características Avanzadas
+  features:
+    - navigation.tabs              # Pestañas de navegación superior
+    - navigation.sections          # Secciones en el menú lateral
+    - navigation.top               # Botón para volver arriba
+    - navigation.tracking          # Actualiza URL mientras haces scroll
+    - search.suggest               # Sugerencias de búsqueda
+    - search.highlight             # Resaltar términos buscados
+    - search.share                 # Compartir búsqueda
+    - content.code.copy            # Botón de copiar en bloques de código
+    - content.code.annotate        # Anotaciones en código
+  
+  # Iconos
+  icon:
+    logo: material/shield-lock
+    repo: fontawesome/brands/github
+  
+  # Favicon
+  favicon: assets/favicon.png
+
+# Extensiones de Markdown (Para Elementos Avanzados)
+markdown_extensions:
+  # Admonitions (Cajas de Alerta de Colores)
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  
+  # Resaltado de Sintaxis en Código
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  
+  # Tablas mejoradas
+  - tables
+  
+  # Listas de tareas
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  
+  # Iconos y Emojis
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  
+  # Formato de Texto
+  - pymdownx.mark          # Texto ==resaltado==
+  - pymdownx.caret         # Texto ^superíndice^
+  - pymdownx.tilde         # Texto ~tachado~
+  - pymdownx.keys          # Teclas ++ctrl+alt+del++
+  
+  # Otras extensiones útiles
+  - attr_list              # Atributos HTML en markdown
+  - def_list               # Listas de definición
+  - footnotes              # Notas al pie
+  - md_in_html             # Markdown dentro de HTML
+  - toc:                   # Tabla de contenidos
+      permalink: true
+
+# Plugins
+plugins:
+  - search:
+      lang: es
+      separator: '[\s\-,:!=\[\]()"/]+|(?!\b)(?=[A-Z][a-z])|\.(?!\d)|&[lg]t;'
+
+# Estructura de Navegación (5 Páginas Requeridas)
+nav:
+  - Inicio: index.md
+  - Introducción: introduccion.md
+  - Instalación: instalacion.md
+  - Uso y Configuración: uso.md
+  - Conclusiones: conclusiones.md
+
+# CSS y JavaScript Personalizados (Opcional)
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/extra.js
+
+# Información Extra
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/qpbo
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/carlos-diaaz/
+  
+  generator: false  # Ocultar "Made with Material for MkDocs"
+
+# Copyright
+copyright: Copyright &copy; 2026 ASIR - Servicios de Red e Internet

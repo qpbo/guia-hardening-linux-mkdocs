@@ -1,0 +1,76 @@
+/* Estilos personalizados adicionales para Material for MkDocs */
+
+/* Variables de color personalizadas */
+:root {
+  --custom-accent-color: #ff6e42;
+  --custom-hover-color: #f0f0f0;
+}
+
+/* Mejora visual de las cajas de admonition */
+.admonition {
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.admonition:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* Estilo para tablas mejoradas */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5em 0;
+  box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+}
+
+table th {
+  background-color: var(--md-primary-fg-color);
+  color: white;
+  font-weight: 600;
+  padding: 12px;
+}
+
+table td {
+  padding: 10px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+table tr:hover {
+  background-color: var(--custom-hover-color);
+}
+
+/* Mejora de bloques de código */
+.highlight {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Botones personalizados */
+.md-button {
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.md-button:hover {
+  transform: scale(1.05);
+}
+
+/* Animación suave para navegación */
+.md-content {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
